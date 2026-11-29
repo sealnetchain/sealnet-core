@@ -123,3 +123,12 @@ contrib/devtools/split-debug.sh
 cmake-build-debug
 
 CMakeLists.txt
+
+# SealNet Binaries & Local Node Files
+src/sealnetd
+src/sealnet-cli
+src/sealnet-tx
+src/qt/sealnet-qt
+*.exe
+*.conf
+wallet.dat
