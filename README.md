@@ -1,104 +1,129 @@
-Raven Core integration/staging tree
-=====================================
+# SealNet Core (SLNT) — Layer-1 Native Asset & Commerce Blockchain
 
-https://ravencoin.org
+SealNet is an independent Layer-1 UTXO blockchain with KAWPOW Proof-of-Work consensus and protocol-level native asset issuance. Designed for self-custody digital commerce, merchant loyalty rewards (`SEALGOLD`), and low-latency value transfer—no smart-contract attack surfaces, no wrapped-token bridges.
 
-To see how to run Ravencoin, please read the respective files in [the doc folder](doc)
+Website: [sealnetchain.tech](https://sealnetchain.tech) · Explorer: [explorer.sealnetchain.tech](https://explorer.sealnetchain.tech) · Pool: `stratum+tcp://pool.sealnetchain.tech:3333`
 
+---
 
-What is Ravencoin?
-----------------
+## The Mission
 
-Ravencoin is an experimental digital currency that enables instant payments to
-anyone, anywhere in the world. The Ravencoin platform also lets anyone create assets (tokens) on the Ravencoin network. 
-Assets can be used for NFTs, STOs, Gift Cards, and fractional ownership of anything of value.
-Ravencoin uses peer-to-peer technology to operate
-with no central authority: managing transactions and issuing money are carried
-out collectively by the network. 
+Practical Layer-1 infrastructure built for real merchant utility and independent miners.
 
+* **GPU-Accessible Security.** KAWPOW Proof-of-Work keeps mining accessible to commodity GPUs and independent pool operators rather than centralized ASIC farms.
+* **Protocol-Level Native Assets.** Assets like `SEALGOLD` are enforced directly by consensus rules at the UTXO layer—eliminating third-party smart-contract exploits and high gas fees.
+* **Real Commerce Utility.** Built to power self-custody loyalty rewards, discount vouchers, and peer-to-peer payments across EdTech, TravelTech, and e-commerce platforms.
 
+---
 
-License
--------
+## Key Parameters
 
-Raven Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see https://opensource.org/licenses/MIT.
+| Parameter | Value |
+| :--- | :--- |
+| **Ticker** | `SLNT` |
+| **Primary Protocol Asset** | `SEALGOLD` (Fixed Supply: `21,000,000`, `reissuable = 0`) |
+| **Consensus** | Proof-of-Work: KAWPOW (ASIC-resistant) |
+| **Max Supply (`SLNT`)** | `21,000,000 SLNT` — `5.00 SLNT` initial block reward |
+| **Mainnet Ports** | P2P `18844`, RPC `18843` |
+| **Client User-Agent** | `/SealNet:4.6.1/` |
+| **Config / Data Directory** | `sealnet.conf` in `~/.sealnet` (Linux) or `%APPDATA%\SealNet` (Windows) |
+| **Seed Node** | `130.210.59.11:18844` (plus compiled-in fixed seeds in `src/chainparamsseeds.h`) |
 
-Development Process
--------------------
+SealNet is an independent Layer-1 chain—not an ERC-20 or SPL token. It runs on its own genesis block, network magic, P2P/RPC ports, and native UTXO asset layer.
 
-The `master` branch is regularly built and tested, but is not guaranteed to be
-completely stable. [Tags](https://github.com/RavenProject/Ravencoin/tags) are created
-regularly to indicate new official, stable release versions of Raven Core.
+---
 
-Active development is done in the `develop` branch. 
+## Quickstart
 
-The contribution workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md).
+### 1. Get Binaries
+Download the pre-compiled release archive for your platform from [GitHub Releases](https://github.com/sealnetchain/sealnet-core/releases) and verify its `SHA256SUMS` hash before running, or build from source using the instructions below.
 
-Developer IRC is inactive please join us on discord in #development. https://discord.gg/fndp4NBGct
+### 2. Run a Full Node (Linux)
+Create your configuration file and start `sealnetd`:
 
-Testing
--------
+```bash
+mkdir -p ~/.sealnet
+cat << 'EOF' > ~/.sealnet/sealnet.conf
+server=1
+daemon=1
+txindex=1
+assetindex=1
+addressindex=1
+rpcuser=sealnetrpc
+rpcpassword=CHANGE_THIS_TO_A_STRONG_RANDOM_PASSWORD
+rpcallowip=127.0.0.1
+addnode=130.210.59.11:18844
+EOF
 
-Testing and code review is the bottleneck for development; we get more pull
-requests than we can review and test on short notice. Please be patient and help out by testing
-other people's pull requests, and remember this is a security-critical project where any mistake might cost people
-lots of money.
+./sealnetd -daemon
+./sealnet-cli getblockchaininfo
+```
 
-Testnet is up and running and available to use during development.
+### 3. Mine SLNT
+Point any KAWPOW-compatible GPU miner (such as T-Rex, GMiner, Rigel, or WildRig Multi) to the official pool using your `SLNT` wallet address:
 
-### Automated Testing
+```bash
+# Example (WildRig Multi / KAWPOW)
+wildrig --algo kawpow --url stratum+tcp://pool.sealnetchain.tech:3333 --user YOUR_SLNT_ADDRESS --pass x
+```
 
-Developers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled in configure) with: `make check`. Further details on running
-and extending unit tests can be found in [/src/test/README.md](/src/test/README.md).
+---
 
-There are also [regression and integration tests](/test), written
-in Python, that are run automatically on the build server.
-These tests can be run (if the [test dependencies](/test) are installed) with: `test/functional/test_runner.py`
+## Building from Source
 
+### Linux / WSL (Ubuntu / Debian)
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config \
+  bsdmainutils python3 libssl-dev libevent-dev libboost-system-dev \
+  libboost-filesystem-dev libboost-chrono-dev libboost-test-dev libboost-thread-dev
 
-### Manual Quality Assurance (QA) Testing
+git clone https://github.com/sealnetchain/sealnet-core.git
+cd sealnet-core
+./autogen.sh
+./configure --without-gui --disable-tests --disable-bench
+make -j$(nproc)
+```
 
-Changes should be tested by somebody other than the developer who wrote the
-code. This is especially important for large or high-risk changes. It is useful
-to add a test plan to the pull request description if testing the changes is
-not straightforward.
+### Windows Cross-Compilation (Ubuntu / WSL)
+```bash
+sudo apt-get install -y g++-mingw-w64-x86-64
+sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
 
+cd depends && make HOST=x86_64-w64-mingw32 -j$(nproc) && cd ..
+./autogen.sh
+CONFIG_SITE=$PWD/depends/x86_64-w64-mingw32/share/config.site ./configure --prefix=/ --disable-tests --disable-bench --with-libs=no
+make -j$(nproc)
+```
 
-About Ravencoin
-----------------
-A digital peer to peer network for the facilitation of asset transfer.
+---
 
+## Roadmap (Near Term)
 
+* **Core Release & Seed Redundancy:** Publish `v1.0.0` binaries and expand public DNS/static seed nodes.
+* **Non-Custodial User Light Wallet App:** Mobile and web self-custody wallet supporting `SLNT` and `SEALGOLD` QR payments without running a full node.
+* **Merchant API & Loyalty Integrations:** Direct `SEALGOLD` discount redemption and checkout plugins for partner EdTech, TravelTech, and e-commerce platforms.
+* **Independent Pool & Exchange Listings:** Onboard community mining pools and spot trading pairs.
 
-In the fictional world of Westeros, ravens are used as messengers who carry statements of truth. Ravencoin is a use case specific blockchain designed to carry statements of truth about who owns what assets. 
+---
 
+## Honest Disclosures & Security Notice
 
+* **Early Network Security:** Like any young Proof-of-Work network, chain security scales with the number of independent miners and full nodes. Always wait for sufficient block confirmations on high-value transfers.
+* **Custody & Phishing Protection:** Back up your `wallet.dat` and 12-word recovery phrase offline in multiple secure locations. SealNet maintainers and support (`support@sealnetchain.tech`) will **never** ask for your recovery phrase, private keys, or `wallet.dat`.
+* **Official Contacts:** General inquiries: `info@sealnetchain.tech` · Support: `support@sealnetchain.tech` · Merchant & Exchange partnerships: `partners@sealnetchain.tech`.
 
-Thank you to the Bitcoin developers. 
+---
 
-The Ravencoin project is launched based on the hard work and continuous effort of over 400 Bitcoin developers who made over 14,000 commits over the life to date of the Bitcoin project. We are eternally grateful to you for your efforts and diligence in making a secure network and for their support of free and open source software development.  The Ravencoin experiment is made on the foundation you built.
+## License and Acknowledgments
 
+SealNet Core is open-source software released under the terms of the **MIT License** — see [COPYING](COPYING) or [opensource.org/licenses/MIT](https://opensource.org/licenses/MIT).
 
-Abstract
-----------------
-Ravencoin aims to implement a blockchain which is optimized specifically for the use case of transferring assets such as securities from one holder to another. Based on the extensive development and testing of Bitcoin, Ravencoin is built on a fork of the Bitcoin code. Key changes include a faster block reward time and a change in the number, but not weighed distribution schedule, of coins. Ravencoin is free and open source and will be issued and mined transparently with no pre-mine, developer allocation or any other similar set aside. Ravencoin is intended to prioritize user control, privacy and censorship resistance and be jurisdiction agnostic while allowing simple optional additional features for users based on need.
+SealNet Core is derived from **Raven Core** and **Bitcoin Core** and would not exist without the foundational work of their open-source developers.
 
+---
 
+## Contributing
 
-A blockchain is a ledger showing the value of something and allowing it to be transferred to someone else. Of all the possible uses for blockchains, the reporting of who owns what is one of the core uses of the technology.  This is why the first and most successful use case for blockchain technology to date has been Bitcoin.
-
-The success of the Ethereum ERC 20 token shows the demand for tokenized assets that use another blockchain.  Tokens offer many advantages to traditional shares or other participation mechanisms such as faster transfer, possibly increased user control and censorship resistance and reduction or elimination of the need for trusted third parties.
-
-Bitcoin also has the capability of serving as the rails for tokens by using projects such as Omnilayer, RSK or Counterparty. However, neither Bitcoin nor Ethereum was specifically designed for facilitating ownership of other assets. 
-
-Ravencoin is designed to be a use case specific blockchain designed to efficiently handle one specific function: the transfer of assets from one party to another.
-
-Bitcoin is and always should be focused on its goals of being a better form of money. Bitcoin developers will unlikely prioritize improvements or features which are specifically beneficial to the facilitation of token transfers.  One goal of the Ravencoin project is to see if a use case specific blockchain and development effort can create code which can either improve existing structures like Bitcoin or provide advantages for specific use cases.
-
-In the new global economy, borders and jurisdictions will be less relevant as more assets are tradable and trade across borders is increasingly frictionless. In an age where people can move significant amounts of wealth instantly using Bitcoin, global consumers will likely demand the same efficiency for their securities and similar asset holdings.
-
-For such a global system to work it will need to be independent of regulatory jurisdictions.  This is not due to ideological belief but practicality: if the rails for blockchain asset transfer are not censorship resistance and jurisdiction agnostic, any given jurisdiction may be in conflict with another.  In legacy systems, wealth was generally confined in the jurisdiction of the holder and therefore easy to control based on the policies of that jurisdiction. Because of the global nature of blockchain technology any protocol level ability to control wealth would potentially place jurisdictions in conflict and will not be able to operate fairly.  
-
+Contributions are welcome—run an always-on full node, audit the code, or open issues and pull requests at [github.com/sealnetchain/sealnet-core](https://github.com/sealnetchain/sealnet-core).
