@@ -130,21 +130,21 @@ RestrictedAssetsDialog::~RestrictedAssetsDialog()
 void RestrictedAssetsDialog::setupStyling(const PlatformStyle *platformStyle)
 {
     /** Update the restrictedassets frame */
-    ui->frameAssetBalance->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frameAddressList->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameAssetBalance->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
+    ui->frameAddressList->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
 
-    ui->tabFrame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->tabFrame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
 
     /** Create the shadow effects on the frames */
-    ui->frameAssetBalance->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frameAddressList->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->tabFrame->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameAssetBalance->setGraphicsEffect(nullptr);
+    ui->frameAddressList->setGraphicsEffect(nullptr);
+    ui->tabFrame->setGraphicsEffect(nullptr);
 
     /** Add label color and font */
-    ui->labelAssetBalance->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetBalance->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetBalance->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelAddressList->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAddressList->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAddressList->setFont(GUIUtil::getTopLabelFont());
 }
 

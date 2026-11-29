@@ -128,29 +128,29 @@ void ReceiveCoinsDialog::accept()
 void ReceiveCoinsDialog::setupRequestFrame(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frame2->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frame2->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(QString("#181F1D")));
     /** Create the shadow effects on the frames */
 
-    ui->frame2->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frame2->setGraphicsEffect(nullptr);
 
-    ui->label_5->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_5->setStyleSheet(QString("color: #B6C9C1;"));
 
-    ui->label_2->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_2->setStyleSheet(QString("color: #B6C9C1;"));
     ui->label_2->setFont(GUIUtil::getSubLabelFont());
 
-    ui->label->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label->setStyleSheet(QString("color: #B6C9C1;"));
     ui->label->setFont(GUIUtil::getSubLabelFont());
 
-    ui->label_3->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_3->setStyleSheet(QString("color: #B6C9C1;"));
     ui->label_3->setFont(GUIUtil::getSubLabelFont());
 
-    ui->label_4->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_4->setStyleSheet(QString("color: #B6C9C1;"));
     ui->label_4->setFont(GUIUtil::getSubLabelFont());
 
-    ui->label_7->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_7->setStyleSheet(QString("color: #B6C9C1;"));
     ui->label_7->setFont(GUIUtil::getSubLabelFont());
 
-    ui->reuseAddress->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->reuseAddress->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
     ui->reqLabel->setFont(GUIUtil::getSubLabelFont());
     ui->reqAmount->setFont(GUIUtil::getSubLabelFont());
     ui->reqMessage->setFont(GUIUtil::getSubLabelFont());
@@ -167,12 +167,12 @@ void ReceiveCoinsDialog::setupRequestFrame(const PlatformStyle *platformStyle)
 void ReceiveCoinsDialog::setupHistoryFrame(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(QString("#181F1D")));
     /** Create the shadow effects on the frames */
 
-    ui->frame->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frame->setGraphicsEffect(nullptr);
 
-    ui->label_6->setStyleSheet(STRING_LABEL_COLOR);
+    ui->label_6->setStyleSheet(QString("color: #B6C9C1;"));
 
     contextMenu->setFont(GUIUtil::getSubLabelFont());
 

@@ -306,41 +306,41 @@ void ReissueAssetDialog::setUpValues()
 void ReissueAssetDialog::setupCoinControlFrame(const PlatformStyle *platformStyle)
 {
     /** Update the assetcontrol frame */
-    ui->frameCoinControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameCoinControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     ui->widgetCoinControl->setStyleSheet(".QWidget {background-color: transparent;}");
     /** Create the shadow effects on the frames */
 
-    ui->frameCoinControl->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameCoinControl->setGraphicsEffect(nullptr);
 
-    ui->labelCoinControlFeatures->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlFeatures->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlFeatures->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelCoinControlQuantityText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlQuantityText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlQuantityText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlAmountText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAmountText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlAmountText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlAfterFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAfterFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlAfterFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlBytesText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlBytesText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlBytesText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlLowOutputText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlLowOutputText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlLowOutputText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlChangeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlChangeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlChangeText->setFont(GUIUtil::getSubLabelFont());
 
     // Align the other labels next to the input buttons to the text in the same height
-    ui->labelCoinControlAutomaticallySelected->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAutomaticallySelected->setStyleSheet(QString("color: #B6C9C1;"));
 
     // Align the Custom change address checkbox
-    ui->checkBoxCoinControlChange->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->checkBoxCoinControlChange->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
     ui->labelCoinControlQuantity->setFont(GUIUtil::getSubLabelFont());
     ui->labelCoinControlAmount->setFont(GUIUtil::getSubLabelFont());
@@ -359,41 +359,41 @@ void ReissueAssetDialog::setupCoinControlFrame(const PlatformStyle *platformStyl
 void ReissueAssetDialog::setupAssetDataView(const PlatformStyle *platformStyle)
 {
     /** Update the scrollview*/
-    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
+    ui->frame->setGraphicsEffect(nullptr);
 
-    ui->assetNameLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->assetNameLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->assetNameLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->addressLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->addressLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->addressLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->quantityLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->quantityLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->quantityLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->unitLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->unitLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->unitLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->reissuableBox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->reissuableBox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
-    ui->ipfsBox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->ipfsBox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
-    ui->frame_3->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame_3->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frame_3->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
+    ui->frame_3->setGraphicsEffect(nullptr);
 
-    ui->frame_2->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame_2->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frame_2->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
+    ui->frame_2->setGraphicsEffect(nullptr);
 
-    ui->currentDataLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->currentDataLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->currentDataLabel->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelReissueAsset->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelReissueAsset->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelReissueAsset->setFont(GUIUtil::getTopLabelFont());
 
-    ui->reissueAssetDataLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->reissueAssetDataLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->reissueAssetDataLabel->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelVerifierString->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelVerifierString->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelVerifierString->setFont(GUIUtil::getSubLabelFont());
 
 }
@@ -401,19 +401,19 @@ void ReissueAssetDialog::setupAssetDataView(const PlatformStyle *platformStyle)
 void ReissueAssetDialog::setupFeeControl(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     /** Create the shadow effects on the frames */
 
-    ui->frameFee->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameFee->setGraphicsEffect(nullptr);
 
-    ui->labelFeeHeadline->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelFeeHeadline->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelFeeHeadline->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelSmartFee3->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelCustomPerKilobyte->setStyleSheet(QString(".QLabel{ %1; }").arg(STRING_LABEL_COLOR));
-    ui->radioSmartFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->radioCustomFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->checkBoxMinimumFee->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->labelSmartFee3->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->labelCustomPerKilobyte->setStyleSheet(QString(".QLabel{ %1; }").arg(QString("color: #B6C9C1;")));
+    ui->radioSmartFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->radioCustomFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->checkBoxMinimumFee->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
     ui->buttonChooseFee->setFont(GUIUtil::getSubLabelFont());
     ui->fallbackFeeWarningLabel->setFont(GUIUtil::getSubLabelFont());
@@ -525,7 +525,7 @@ void ReissueAssetDialog::CheckFormState()
     const CTxDestination dest = DecodeDestination(ui->addressText->text().toStdString());
     if (!ui->addressText->text().isEmpty()) {
         if (!IsValidDestination(dest)) {
-            showMessage(tr("Invalid Raven Destination Address"));
+            showMessage(tr("Invalid SealNet Destination Address"));
             return;
         }
     }
@@ -560,7 +560,7 @@ void ReissueAssetDialog::CheckFormState()
 
             if (fHasQuantity && !IsValidDestination(dest)) {
                 ui->addressText->setStyleSheet(STYLE_INVALID);
-                showMessage(tr("Warning: Invalid Raven address"));
+                showMessage(tr("Warning: Invalid SealNet address"));
                 return;
             }
 
@@ -983,7 +983,7 @@ void ReissueAssetDialog::onReissueAssetClicked()
     QStringList formatted;
 
     // generate bold amount string
-    QString amount = "<b>" + QString::fromStdString(ValueFromAmountString(GetReissueAssetBurnAmount(), 8)) + " RVN";
+    QString amount = "<b>" + QString::fromStdString(ValueFromAmountString(GetReissueAssetBurnAmount(), 8)) + " SLNT";
     amount.append("</b>");
     // generate monospace address string
     QString addressburn = "<span style='font-family: monospace;'>" + QString::fromStdString(GetParams().ReissueAssetBurnAddress());
@@ -1241,7 +1241,7 @@ void ReissueAssetDialog::coinControlChangeEdited(const QString& text)
         }
         else if (!IsValidDestination(dest)) // Invalid address
         {
-            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid Raven address"));
+            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid SealNet address"));
         }
         else // Valid address
         {

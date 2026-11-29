@@ -217,41 +217,41 @@ SendCoinsDialog::~SendCoinsDialog()
 void SendCoinsDialog::setupCoinControl(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frameCoinControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameCoinControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     ui->widgetCoinControl->setStyleSheet(".QWidget {background-color: transparent;}");
     /** Create the shadow effects on the frames */
 
-    ui->frameCoinControl->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameCoinControl->setGraphicsEffect(nullptr);
 
-    ui->labelCoinControlFeatures->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlFeatures->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlFeatures->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelCoinControlQuantityText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlQuantityText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlQuantityText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlAmountText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAmountText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlAmountText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlAfterFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAfterFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlAfterFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlBytesText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlBytesText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlBytesText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlLowOutputText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlLowOutputText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlLowOutputText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelCoinControlChangeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlChangeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelCoinControlChangeText->setFont(GUIUtil::getSubLabelFont());
 
     // Align the other labels next to the input buttons to the text in the same height
-    ui->labelCoinControlAutomaticallySelected->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelCoinControlAutomaticallySelected->setStyleSheet(QString("color: #B6C9C1;"));
 
     // Align the Custom change address checkbox
-    ui->checkBoxCoinControlChange->setStyleSheet(STRING_LABEL_COLOR);
+    ui->checkBoxCoinControlChange->setStyleSheet(QString("color: #B6C9C1;"));
 
     ui->labelCoinControlQuantity->setFont(GUIUtil::getSubLabelFont());
     ui->labelCoinControlAmount->setFont(GUIUtil::getSubLabelFont());
@@ -270,30 +270,30 @@ void SendCoinsDialog::setupCoinControl(const PlatformStyle *platformStyle)
 void SendCoinsDialog::setupScrollView(const PlatformStyle *platformStyle)
 {
     /** Update the scrollview*/
-    ui->scrollArea->setStyleSheet(QString(".QScrollArea{background-color: %1; border: none}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->scrollArea->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->scrollArea->setStyleSheet(QString(".QScrollArea{background-color: %1; border: none}").arg(QString("#181F1D")));
+    ui->scrollArea->setGraphicsEffect(nullptr);
 
     // Add some spacing so we can see the whole card
     ui->entries->setContentsMargins(10,10,20,0);
-    ui->scrollAreaWidgetContents->setStyleSheet(QString(".QWidget{ background-color: %1;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->scrollAreaWidgetContents->setStyleSheet(QString(".QWidget{ background-color: %1;}").arg(QString("#181F1D")));
 }
 
 void SendCoinsDialog::setupFeeControl(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     /** Create the shadow effects on the frames */
 
-    ui->frameFee->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameFee->setGraphicsEffect(nullptr);
 
-    ui->labelFeeHeadline->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelFeeHeadline->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelFeeHeadline->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelSmartFee3->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelCustomPerKilobyte->setStyleSheet(STRING_LABEL_COLOR);
-    ui->radioSmartFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->radioCustomFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->checkBoxMinimumFee->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelSmartFee3->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->labelCustomPerKilobyte->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->radioSmartFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->radioCustomFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->checkBoxMinimumFee->setStyleSheet(QString("color: #B6C9C1;"));
 
 
     ui->buttonChooseFee->setFont(GUIUtil::getSubLabelFont());
@@ -893,7 +893,7 @@ void SendCoinsDialog::coinControlChangeEdited(const QString& text)
         }
         else if (!IsValidDestination(dest)) // Invalid address
         {
-            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid Raven address"));
+            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid SealNet address"));
         }
         else // Valid address
         {

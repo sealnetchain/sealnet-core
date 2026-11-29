@@ -53,23 +53,23 @@ SendCoinsEntry::SendCoinsEntry(const PlatformStyle *_platformStyle, QWidget *par
     connect(ui->deleteButton_is, SIGNAL(clicked()), this, SLOT(deleteClicked()));
     connect(ui->deleteButton_s, SIGNAL(clicked()), this, SLOT(deleteClicked()));
 
-    this->setStyleSheet(QString(".SendCoinsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(platformStyle->SendEntriesBackGroundColor().name()));
+    this->setStyleSheet(QString(".SendCoinsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(QString("#181F1D")));
 
-    this->setGraphicsEffect(GUIUtil::getShadowEffect());
+    this->setGraphicsEffect(nullptr);
 
-    ui->payToLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->payToLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->payToLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labellLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labellLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labellLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->amountLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->amountLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->amountLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->messageLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->messageLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->messageLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->checkboxSubtractFeeFromAmount->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->checkboxSubtractFeeFromAmount->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
     ui->payTo->setFont(GUIUtil::getSubLabelFont());
     ui->addAsLabel->setFont(GUIUtil::getSubLabelFont());
     ui->payAmount->setFont(GUIUtil::getSubLabelFont());

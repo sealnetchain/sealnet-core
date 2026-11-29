@@ -96,29 +96,29 @@ SendAssetsEntry::SendAssetsEntry(const PlatformStyle *_platformStyle, const QStr
 
     fShowAdministratorList = false;
 
-    this->setStyleSheet(QString(".SendAssetsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(platformStyle->SendEntriesBackGroundColor().name()));
+    this->setStyleSheet(QString(".SendAssetsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(QString("#181F1D")));
 
-    this->setGraphicsEffect(GUIUtil::getShadowEffect());
+    this->setGraphicsEffect(nullptr);
 
-    ui->assetBoxLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->assetBoxLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->assetBoxLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->payToLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->payToLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->payToLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labellLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labellLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labellLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->amountLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->amountLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->amountLabel->setFont(GUIUtil::getSubLabelFont());
 
-    ui->messageLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->messageLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->messageLabel->setFont(GUIUtil::getSubLabelFont());
 
     ui->payAssetAmount->setUnit(MAX_UNIT);
     ui->payAssetAmount->setDisabled(false);
 
-    ui->administratorCheckbox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->administratorCheckbox->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
     ui->assetSelectionBox->setFont(GUIUtil::getSubLabelFont());
     ui->administratorCheckbox->setFont(GUIUtil::getSubLabelFont());
@@ -131,7 +131,7 @@ SendAssetsEntry::SendAssetsEntry(const PlatformStyle *_platformStyle, const QStr
 
     ui->memoBox->installEventFilter(this);
     ui->memoLabel->setFont(GUIUtil::getSubLabelFont());
-    ui->memoLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->memoLabel->setStyleSheet(QString("color: #B6C9C1;"));
     ui->memoBox->setFont(GUIUtil::getSubLabelFont());
 }
 

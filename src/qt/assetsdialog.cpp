@@ -229,41 +229,41 @@ AssetsDialog::~AssetsDialog()
 void AssetsDialog::setupAssetControlFrame(const PlatformStyle *platformStyle)
 {
     /** Update the assetcontrol frame */
-    ui->frameAssetControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameAssetControl->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     ui->widgetAssetControl->setStyleSheet(".QWidget {background-color: transparent;}");
     /** Create the shadow effects on the frames */
 
-    ui->frameAssetControl->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameAssetControl->setGraphicsEffect(nullptr);
 
-    ui->labelAssetControlFeatures->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlFeatures->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlFeatures->setFont(GUIUtil::getTopLabelFont());
 
-    ui->labelAssetControlQuantityText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlQuantityText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlQuantityText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlAmountText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlAmountText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlAmountText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlAfterFeeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlAfterFeeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlAfterFeeText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlBytesText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlBytesText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlBytesText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlLowOutputText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlLowOutputText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlLowOutputText->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelAssetControlChangeText->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlChangeText->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelAssetControlChangeText->setFont(GUIUtil::getSubLabelFont());
 
     // Align the other labels next to the input buttons to the text in the same height
-    ui->labelAssetControlAutomaticallySelected->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelAssetControlAutomaticallySelected->setStyleSheet(QString("color: #B6C9C1;"));
 
     // Align the Custom change address checkbox
-    ui->checkBoxAssetControlChange->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->checkBoxAssetControlChange->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
     ui->labelAssetControlQuantity->setFont(GUIUtil::getSubLabelFont());
     ui->labelAssetControlAmount->setFont(GUIUtil::getSubLabelFont());
@@ -282,30 +282,30 @@ void AssetsDialog::setupAssetControlFrame(const PlatformStyle *platformStyle)
 void AssetsDialog::setupScrollView(const PlatformStyle *platformStyle)
 {
     /** Update the scrollview*/
-    ui->scrollArea->setStyleSheet(QString(".QScrollArea{background-color: %1; border: none}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->scrollArea->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->scrollArea->setStyleSheet(QString(".QScrollArea{background-color: %1; border: none}").arg(QString("#181F1D")));
+    ui->scrollArea->setGraphicsEffect(nullptr);
 
     // Add some spacing so we can see the whole card
     ui->entries->setContentsMargins(10,10,20,0);
-    ui->scrollAreaWidgetContents->setStyleSheet(QString(".QWidget{ background-color: %1;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->scrollAreaWidgetContents->setStyleSheet(QString(".QWidget{ background-color: %1;}").arg(QString("#181F1D")));
 }
 
 void AssetsDialog::setupFeeControl(const PlatformStyle *platformStyle)
 {
     /** Update the coincontrol frame */
-    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(QString("#181F1D")));
     /** Create the shadow effects on the frames */
 
-    ui->frameFee->setGraphicsEffect(GUIUtil::getShadowEffect());
+    ui->frameFee->setGraphicsEffect(nullptr);
 
-    ui->labelFeeHeadline->setStyleSheet(STRING_LABEL_COLOR);
+    ui->labelFeeHeadline->setStyleSheet(QString("color: #B6C9C1;"));
     ui->labelFeeHeadline->setFont(GUIUtil::getSubLabelFont());
 
-    ui->labelSmartFee3->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelCustomPerKilobyte->setStyleSheet(QString(".QLabel{ %1; }").arg(STRING_LABEL_COLOR));
-    ui->radioSmartFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->radioCustomFee->setStyleSheet(STRING_LABEL_COLOR);
-    ui->checkBoxMinimumFee->setStyleSheet(QString(".QCheckBox{ %1; }").arg(STRING_LABEL_COLOR));
+    ui->labelSmartFee3->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->labelCustomPerKilobyte->setStyleSheet(QString(".QLabel{ %1; }").arg(QString("color: #B6C9C1;")));
+    ui->radioSmartFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->radioCustomFee->setStyleSheet(QString("color: #B6C9C1;"));
+    ui->checkBoxMinimumFee->setStyleSheet(QString(".QCheckBox{ %1; }").arg(QString("color: #B6C9C1;")));
 
     ui->buttonChooseFee->setFont(GUIUtil::getSubLabelFont());
     ui->fallbackFeeWarningLabel->setFont(GUIUtil::getSubLabelFont());
@@ -921,7 +921,7 @@ void AssetsDialog::assetControlChangeEdited(const QString& text)
         }
         else if (!IsValidDestination(dest)) // Invalid address
         {
-            ui->labelAssetControlChangeLabel->setText(tr("Warning: Invalid Raven address"));
+            ui->labelAssetControlChangeLabel->setText(tr("Warning: Invalid SealNet address"));
         }
         else // Valid address
         {

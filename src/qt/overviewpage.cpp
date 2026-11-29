@@ -97,7 +97,7 @@ public:
 		#else
     		GUIUtil::concatenate(painter, address, painter->fontMetrics().width(amountText), addressRect.left(), addressRect.right());
 		#endif
-        painter->setPen(foreground);
+        painter->setPen(QColor("#E6F0EC"));
         QRect boundingRect;
         painter->drawText(addressRect, Qt::AlignLeft|Qt::AlignVCenter, address, &boundingRect);
 
@@ -121,7 +121,7 @@ public:
             foreground = platformStyle->TextColor();
         }
 
-        painter->setPen(foreground);
+        painter->setPen(QColor("#E6F0EC"));
         painter->drawText(addressRect, Qt::AlignRight|Qt::AlignVCenter, amountText);
 
         QString assetName = index.data(TransactionTableModel::AssetNameRole).toString();
@@ -134,7 +134,7 @@ public:
     	#endif
     	painter->drawText(amountRect, Qt::AlignRight|Qt::AlignVCenter, assetName);
 
-        painter->setPen(platformStyle->TextColor());
+        painter->setPen(QColor("#9BB3AA"));
         painter->drawText(amountRect, Qt::AlignLeft|Qt::AlignVCenter, GUIUtil::dateTimeStr(date));
 
         painter->restore();
@@ -357,25 +357,25 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     connect(ui->labelTransactionsStatus, SIGNAL(clicked()), this, SLOT(handleOutOfSyncWarningClicks()));
 
     /** Set the overview page background colors, and the frames colors and padding */
-    ui->assetFrame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; padding-bottom: 10px; padding-right: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame_2->setStyleSheet(QString(".QFrame {background-color: %1; padding-left: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->assetFrame->setStyleSheet(".QFrame {background-color: #181F1D; border: 1px solid #24322D; border-radius: 14px; padding: 14px;}");
+    ui->frame->setStyleSheet(".QFrame {background-color: #181F1D; border: 1px solid #24322D; border-radius: 14px; padding: 14px;}");
+    ui->frame_2->setStyleSheet(".QFrame {background-color: #181F1D; border: 1px solid #24322D; border-radius: 14px; padding: 14px;}");
 
     /** Create the shadow effects on the frames */
-    ui->assetFrame->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frame->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frame_2->setGraphicsEffect(GUIUtil::getShadowEffect());
+    // ui->assetFrame->setGraphicsEffect(nullptr);
+    // ui->frame->setGraphicsEffect(nullptr);
+    // ui->frame_2->setGraphicsEffect(nullptr);
 
     /** Update the labels colors */
-    ui->assetBalanceLabel->setStyleSheet(STRING_LABEL_COLOR);
-    ui->rvnBalancesLabel->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelBalanceText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelPendingText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelImmatureText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelTotalText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelSpendable->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelWatchonly->setStyleSheet(STRING_LABEL_COLOR);
-    ui->recentTransactionsLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->assetBalanceLabel->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->rvnBalancesLabel->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelBalanceText->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelPendingText->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelImmatureText->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelTotalText->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelSpendable->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->labelWatchonly->setStyleSheet("color: #9BB3AA; font-weight: 600;");
+    ui->recentTransactionsLabel->setStyleSheet("color: #9BB3AA; font-weight: 600;");
 
     /** Update the labels font */
     ui->rvnBalancesLabel->setFont(GUIUtil::getTopLabelFont());
@@ -561,9 +561,12 @@ void OverviewPage::setBalance(const CAmount& balance, const CAmount& unconfirmed
     currentWatchOnlyBalance = watchOnlyBalance;
     currentWatchUnconfBalance = watchUnconfBalance;
     currentWatchImmatureBalance = watchImmatureBalance;
+    ui->labelBalance->setStyleSheet("color: #F0F7F4; font-weight: 700;");
     ui->labelBalance->setText(RavenUnits::formatWithUnit(unit, balance, false, RavenUnits::separatorAlways));
     ui->labelUnconfirmed->setText(RavenUnits::formatWithUnit(unit, unconfirmedBalance, false, RavenUnits::separatorAlways));
+    ui->labelImmature->setStyleSheet("color: #F0F7F4; font-weight: 700;");
     ui->labelImmature->setText(RavenUnits::formatWithUnit(unit, immatureBalance, false, RavenUnits::separatorAlways));
+    ui->labelTotal->setStyleSheet("color: #F0F7F4; font-weight: 700;");
     ui->labelTotal->setText(RavenUnits::formatWithUnit(unit, balance + unconfirmedBalance + immatureBalance, false, RavenUnits::separatorAlways));
     ui->labelWatchAvailable->setText(RavenUnits::formatWithUnit(unit, watchOnlyBalance, false, RavenUnits::separatorAlways));
     ui->labelWatchPending->setText(RavenUnits::formatWithUnit(unit, watchUnconfBalance, false, RavenUnits::separatorAlways));
