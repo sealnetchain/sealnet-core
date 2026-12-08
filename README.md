@@ -24,10 +24,10 @@ Practical Layer-1 infrastructure built for real merchant utility and independent
 | **Primary Protocol Asset** | `SEALGOLD` (Fixed Supply: `21,000,000`, `reissuable = 0`) |
 | **Consensus** | Proof-of-Work: KAWPOW (ASIC-resistant) |
 | **Max Supply (`SLNT`)** | `21,000,000 SLNT` — `5.00 SLNT` initial block reward |
-| **Mainnet Ports** | P2P `18844`, RPC `18843` |
+| **Mainnet Ports** | P2P `18844`, RPC `18845` |
 | **Client User-Agent** | `/SealNet:4.6.1/` |
-| **Config / Data Directory** | `sealnet.conf` in `~/.sealnet` (Linux) or `%APPDATA%\SealNet` (Windows) |
-| **Seed Node** | `130.210.59.11:18844` (plus compiled-in fixed seeds in `src/chainparamsseeds.h`) |
+| **Config / Data Directory** | `raven.conf` in `~/.sealnet` (Linux) or `%APPDATA%\SealNet` (Windows) — pass `-conf=...` to override |
+| **Seed Node** | `130.210.59.11:18844` (compiled-in seed in `src/chainparams.cpp` & `src/chainparamsseeds.h`) |
 
 SealNet is an independent Layer-1 chain—not an ERC-20 or SPL token. It runs on its own genesis block, network magic, P2P/RPC ports, and native UTXO asset layer.
 
@@ -43,7 +43,7 @@ Create your configuration file and start `sealnetd`:
 
 ```bash
 mkdir -p ~/.sealnet
-cat << 'EOF' > ~/.sealnet/sealnet.conf
+cat << 'EOF' > ~/.sealnet/raven.conf
 server=1
 daemon=1
 txindex=1
@@ -71,18 +71,71 @@ wildrig --algo kawpow --url stratum+tcp://pool.sealnetchain.tech:3333 --user YOU
 
 ## Building from Source
 
-### Linux / WSL (Ubuntu / Debian)
+### Linux / WSL (Ubuntu 22.04 / 24.04 & Debian)
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config \
-  bsdmainutils python3 libssl-dev libevent-dev libboost-system-dev \
-  libboost-filesystem-dev libboost-chrono-dev libboost-test-dev libboost-thread-dev
+  bsdmainutils python3 libssl-dev libevent-dev libdb++-dev \
+  libboost-system-dev libboost-filesystem-dev libboost-chrono-dev \
+  libboost-program-options-dev libboost-test-dev libboost-thread-dev
 
 git clone https://github.com/sealnetchain/sealnet-core.git
 cd sealnet-core
 ./autogen.sh
-./configure --without-gui --disable-tests --disable-bench
+./configure --without-gui --disable-tests --disable-bench --with-incompatible-bdb
 make -j$(nproc)
+```
+
+---
+
+## Pool Operators & Yiimp Integration
+
+SealNet Core (`v1.0.1`) is plug-and-play compatible with standard Ravencoin v4 / KAWPOW mining pool backends (`yiimp-kawpow`, Mining-Dutch, CoolPool, BowserLab) and connects automatically to the mainnet seed node on first launch.
+
+### Mainnet Chain Parameters
+
+| Parameter | Value |
+| :--- | :--- |
+| **Algorithm** | `kawpow` |
+| **P2P Port** | `18844` |
+| **RPC Port** | `18845` |
+| **Block Time** | `60s` |
+| **Block Reward** | `5 SLNT` (halving every `2,100,000` blocks) |
+| **PUBKEY_ADDRESS** | `63` (`0x3f`, addresses start with `S`) |
+| **SCRIPT_ADDRESS** | `122` (`0x7a`) |
+| **SECRET_KEY** | `128` (`0x80`) |
+| **Network Magic (`pchMessageStart`)** | `0x53 0x4c 0x4e 0x54` (`534c4e54` / `SLNT`) |
+| **Genesis Hash** | `0000000d374552304787ed8e51f8c706286e59a2b035f6e0460e74ecdaa9bbf0` |
+| **Active Seed Node** | `130.210.59.11:18844` |
+
+### Sample `sealnet.conf` for Pool Nodes
+
+Place this in `~/.sealnet/raven.conf` (default config filename read by `sealnetd` / `sealnet-cli`), or save as `~/.sealnet/sealnet.conf` and pass `-conf=~/.sealnet/sealnet.conf`:
+
+```ini
+server=1
+daemon=1
+listen=1
+txindex=1
+assetindex=1
+addressindex=1
+rpcport=18845
+port=18844
+rpcuser=sealnetpool
+rpcpassword=CHANGE_THIS_TO_A_STRONG_RANDOM_PASSWORD
+rpcallowip=127.0.0.1
+rpcbind=127.0.0.1
+addnode=130.210.59.11:18844
+```
+
+### Build & Verify Pool Node (Ubuntu 22.04 / 24.04)
+
+```bash
+./autogen.sh
+./configure --without-gui --disable-tests --disable-bench --with-incompatible-bdb
+make -j$(nproc)
+./src/sealnetd -daemon
+./src/sealnet-cli getblocktemplate '{"rules": ["segwit"]}'
 ```
 
 ### Windows Cross-Compilation (Ubuntu / WSL)
