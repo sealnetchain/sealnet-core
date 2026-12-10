@@ -188,8 +188,9 @@ public:
         assert(consensus.hashGenesisBlock == uint256S("0x0000000d374552304787ed8e51f8c706286e59a2b035f6e0460e74ecdaa9bbf0"));
         assert(genesis.hashMerkleRoot == uint256S("0x9dfcb0d593f22f84a49640ba247324b2e73b0a8fdf2140f9f9e445d7a90eb270"));
 
-        vSeeds.emplace_back("130.210.59.11", false);
-        vSeeds.emplace_back("130.210.93.173", false);
+        vSeeds.emplace_back("seed.sealnetchain.tech", false);
+        vSeeds.emplace_back("seed1.sealnetchain.tech", false);
+        vSeeds.emplace_back("seed2.sealnetchain.tech", false);
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,63); // Starts with 'S'
         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,122);
