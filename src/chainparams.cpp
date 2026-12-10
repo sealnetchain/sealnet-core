@@ -188,7 +188,9 @@ public:
         assert(consensus.hashGenesisBlock == uint256S("0x0000000d374552304787ed8e51f8c706286e59a2b035f6e0460e74ecdaa9bbf0"));
         assert(genesis.hashMerkleRoot == uint256S("0x9dfcb0d593f22f84a49640ba247324b2e73b0a8fdf2140f9f9e445d7a90eb270"));
 
-        vSeeds.emplace_back("130.210.59.11", false);
+        vSeeds.emplace_back("seed.sealnetchain.tech", false);
+        vSeeds.emplace_back("seed1.sealnetchain.tech", false);
+        vSeeds.emplace_back("seed2.sealnetchain.tech", false);
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,63); // Starts with 'S'
         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,122);
@@ -208,25 +210,15 @@ public:
 
         checkpointData = (CCheckpointData) {
             {
-                { 535721, uint256S("0x000000000001217f58a594ca742c8635ecaaaf695d1a63f6ab06979f1c159e04")},
-                { 697376, uint256S("0x000000000000499bf4ebbe61541b02e4692b33defc7109d8f12d2825d4d2dfa0")},
-                { 740000, uint256S("0x00000000000027d11bf1e7a3b57d3c89acc1722f39d6e08f23ac3a07e16e3172")},
-                { 909251, uint256S("0x000000000000694c9a363eff06518aa7399f00014ce667b9762f9a4e7a49f485")},
-                { 1040000, uint256S("0x000000000000138e2690b06b1ddd8cf158c3a5cf540ee5278debdcdffcf75839")},
-                { 1186833, uint256S("0x0000000000000d4840d4de1f7d943542c2aed532bd5d6527274fc0142fa1a410")},
-                { 2383550, uint256S("0x0000000000008927ed21a1e3bb87d3e1020646e8cc94354a1f8fc608395e15dc")}
+                { 0, uint256S("0x0000000d374552304787ed8e51f8c706286e59a2b035f6e0460e74ecdaa9bbf0")}
             }
         };
 
-		// 20969961 transactions as of block #2383625 at 2022-07-28 22:02:22 (UTC)
-		// previously set at 6709969 txns by time 1577939273 ==>
         chainTxData = ChainTxData{
-            // Update as we know more about the contents of the Raven chain
-            // Stats as of 0x00000000000016ec03d8d93f9751323bcc42137b1b4df67e6a11c4394fd8e5ad window size 43200
-            1659045742, // * UNIX timestamp of last known number of transactions
-            20969961,    // * total number of transactions between genesis and that timestamp
-                        //   (the tx=... number in the SetBestChain debug.log lines)
-            5.7       // * estimated number of transactions per second after that timestamp
+            // SealNet mainnet genesis stats
+            1764082800, // * UNIX timestamp of genesis block
+            1,          // * total number of transactions at genesis
+            0.02        // * estimated number of transactions per second after that timestamp
         };
 
         /** RVN Start **/

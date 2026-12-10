@@ -88,7 +88,7 @@
 // Application startup time (used for uptime calculation)
 const int64_t nStartupTime = GetTime();
 
-const char *const RAVEN_CONF_FILENAME = "raven.conf";
+const char *const RAVEN_CONF_FILENAME = "sealnet.conf";
 const char *const RAVEN_PID_FILENAME = "ravend.pid";
 
 ArgsManager gArgs;
@@ -630,6 +630,13 @@ fs::path GetConfigFile(const std::string &confPath)
     fs::path pathConfigFile(confPath);
     if (!pathConfigFile.is_complete())
         pathConfigFile = GetDataDir(false) / pathConfigFile;
+
+    // Fall back to legacy raven.conf if no -conf override was given and sealnet.conf is absent
+    if (!gArgs.IsArgSet("-conf") && confPath == RAVEN_CONF_FILENAME && !fs::exists(pathConfigFile)) {
+        fs::path legacyConfigFile = GetDataDir(false) / "raven.conf";
+        if (fs::exists(legacyConfigFile))
+            return legacyConfigFile;
+    }
 
     return pathConfigFile;
 }

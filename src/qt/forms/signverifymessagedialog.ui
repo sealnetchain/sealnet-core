@@ -19,6 +19,11 @@
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QTabWidget" name="tabWidget">
+     <property name="styleSheet">
+      <string notr="true">QTabBar::tab { min-width: 130px; padding: 8px 20px; }
+QPlainTextEdit { background-color: #151C1A; color: #E6F0EC; border: 1px solid #2A3834; border-radius: 7px; padding: 6px 10px; }
+QPlainTextEdit:focus { border: 1.5px solid #10B981; }</string>
+     </property>
      <property name="currentIndex">
       <number>0</number>
      </property>
