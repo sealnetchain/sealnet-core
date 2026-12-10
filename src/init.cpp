@@ -629,7 +629,10 @@ std::string HelpMessage(HelpMessageMode mode)
 std::string LicenseInfo()
 {
     const std::string URL_SOURCE_CODE = "<https://github.com/sealnetchain/sealnet-core>";
-    const std::string URL_WEBSITE = "<https://sealnetchain.tech>";
+    const std::string URL_WEBSITE = "<https://www.sealnetchain.tech>";
+    const std::string URL_EXPLORER = "<https://explorer.sealnetchain.tech>";
+    const std::string URL_X = "<https://x.com/sealnetchain>";
+    const std::string URL_DISCORD = "<https://discord.gg/DnXQ2NhKxv>";
 
     return CopyrightHolders(strprintf(_("Copyright (C) %i-%i"), 2009, COPYRIGHT_YEAR) + " ") + "\n" +
            "\n" +
@@ -640,6 +643,13 @@ std::string LicenseInfo()
            strprintf(_("The source code is available from %s."),
                URL_SOURCE_CODE) +
            "\n" +
+           "\n" +
+           _("Official Links:") + "\n" +
+           "  " + _("Website:") + " " + URL_WEBSITE + "\n" +
+           "  " + _("Explorer:") + " " + URL_EXPLORER + "\n" +
+           "  " + _("GitHub:") + " " + URL_SOURCE_CODE + "\n" +
+           "  " + _("X:") + " " + URL_X + "\n" +
+           "  " + _("Discord:") + " " + URL_DISCORD + "\n" +
            "\n" +
            _("This is experimental software.") + "\n" +
            strprintf(_("Distributed under the MIT software license, see the accompanying file %s or %s"), "COPYING", "<https://opensource.org/licenses/MIT>") + "\n" +
