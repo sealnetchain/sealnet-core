@@ -25,6 +25,11 @@ static const unsigned int MAX_BLOCK_SERIALIZED_SIZE_RIP2 = 8000000;
 static const int64_t MAX_BLOCK_SIGOPS_COST = 80000;
 /** Coinbase transaction outputs can only be spent after this number of new blocks (network rule) */
 static const int COINBASE_MATURITY = 1;
+static const int COINBASE_MATURITY_V2 = 100;
+static const int COINBASE_MATURITY_V2_HEIGHT = 30000;
+inline int GetCoinbaseMaturity(int nHeight) {
+    return (nHeight >= COINBASE_MATURITY_V2_HEIGHT) ? COINBASE_MATURITY_V2 : COINBASE_MATURITY;
+}
 
 static const int WITNESS_SCALE_FACTOR = 4;
 

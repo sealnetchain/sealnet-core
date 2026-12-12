@@ -4987,7 +4987,10 @@ int CMerkleTx::GetBlocksToMaturity() const
 {
     if (!IsCoinBase())
         return 0;
-    return std::max(0, (COINBASE_MATURITY+1) - GetDepthInMainChain());
+    const CBlockIndex* pindex = nullptr;
+    int nDepth = GetDepthInMainChain(pindex);
+    int nMaturity = GetCoinbaseMaturity(pindex ? pindex->nHeight : chainActive.Height());
+    return std::max(0, (nMaturity + 1) - nDepth);
 }
 
 
