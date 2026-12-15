@@ -13,6 +13,13 @@
 #include "crypto/ethash/helpers.hpp"
 #include "crypto/ethash/progpow_test_vectors.hpp"
 
+#include "chainparams.h"
+#include "checkpoints.h"
+#include "consensus/validation.h"
+#include "pow.h"
+#include "validation.h"
+#include "versionbits.h"
+
 #include <array>
 
 BOOST_FIXTURE_TEST_SUITE(kawpow_tests, BasicTestingSetup)
@@ -137,6 +144,72 @@ BOOST_AUTO_TEST_CASE(kawpow_search)
     auto r = progpow::hash(ctx, 0, {}, 395);
     BOOST_CHECK(sr.final_hash == r.final_hash);
     BOOST_CHECK(sr.mix_hash == r.mix_hash);
+}
+
+BOOST_AUTO_TEST_CASE(kawpow_header_height_and_checkpoint_enforcement)
+{
+    SelectParams(CBaseChainParams::MAIN);
+    const CChainParams& chainparams = GetParams();
+    const Consensus::Params& consensusParams = chainparams.GetConsensus();
+
+    const uint256 genesisHash = chainparams.GenesisBlock().GetHash();
+    CBlockIndex genesisIndex(chainparams.GenesisBlock());
+    genesisIndex.phashBlock = &genesisHash;
+    genesisIndex.nHeight = 0;
+
+    // Register genesis in mapBlockIndex so Checkpoints::GetLastCheckpoint() returns non-null (nHeight == 0)
+    const bool insertedGenesis = mapBlockIndex.emplace(genesisHash, &genesisIndex).second;
+    BOOST_REQUIRE(Checkpoints::GetLastCheckpoint(chainparams.Checkpoints()) == &genesisIndex);
+
+    // 1. Forged nHeight == 0 KAWPOW header must NOT take the checkpoint shortcut in CheckBlockHeader
+    CBlockHeader forgedHeader;
+    forgedHeader.nVersion = VERSIONBITS_TOP_BITS_ASSETS;
+    forgedHeader.hashPrevBlock = genesisHash;
+    forgedHeader.hashMerkleRoot = uint256S("0x1111111111111111111111111111111111111111111111111111111111111111");
+    forgedHeader.nTime = nKAWPOWActivationTime;
+    forgedHeader.nBits = GetNextWorkRequired(&genesisIndex, &forgedHeader, consensusParams);
+    forgedHeader.nHeight = 0;
+    forgedHeader.nNonce64 = 0;
+    forgedHeader.mix_hash = uint256S("0x2222222222222222222222222222222222222222222222222222222222222222");
+
+    CValidationState checkState;
+    BOOST_CHECK(!CheckBlockHeader(forgedHeader, checkState, consensusParams, true));
+    BOOST_CHECK(checkState.GetDebugMessage() != "proof of work failed with mix_hash only check");
+
+    // 2. ContextualCheckBlockHeader must reject nHeight == 0 at contextual height 1 with bad-blk-height
+    CValidationState ctxStateZero;
+    BOOST_CHECK(!ContextualCheckBlockHeader(forgedHeader, ctxStateZero, chainparams, &genesisIndex, forgedHeader.nTime));
+    BOOST_CHECK_EQUAL(ctxStateZero.GetRejectReason(), "bad-blk-height");
+
+    // 3. ContextualCheckBlockHeader must reject nHeight != contextual height (e.g. nHeight - 1 at height 2)
+    CBlockIndex idxHeight1(genesisIndex);
+    uint256 hash1 = uint256S("0x3333333333333333333333333333333333333333333333333333333333333333");
+    idxHeight1.phashBlock = &hash1;
+    idxHeight1.pprev = &genesisIndex;
+    idxHeight1.nHeight = 1;
+    idxHeight1.nTime = nKAWPOWActivationTime;
+    idxHeight1.nBits = forgedHeader.nBits;
+    idxHeight1.BuildSkip();
+
+    CBlockHeader hdrHeight2 = forgedHeader;
+    hdrHeight2.hashPrevBlock = hash1;
+    hdrHeight2.nTime = nKAWPOWActivationTime + 60;
+    hdrHeight2.nBits = GetNextWorkRequired(&idxHeight1, &hdrHeight2, consensusParams);
+    hdrHeight2.nHeight = 1; // nHeight - 1 instead of 2
+    CValidationState ctxStateMismatch;
+    BOOST_CHECK(!ContextualCheckBlockHeader(hdrHeight2, ctxStateMismatch, chainparams, &idxHeight1, hdrHeight2.nTime));
+    BOOST_CHECK_EQUAL(ctxStateMismatch.GetRejectReason(), "bad-blk-height");
+
+    // 4. ContextualCheckBlockHeader accepts a KAWPOW block whose block.nHeight == contextual height
+    CBlockHeader validHeader = forgedHeader;
+    validHeader.nHeight = 1;
+    CValidationState ctxStateValid;
+    BOOST_CHECK_MESSAGE(ContextualCheckBlockHeader(validHeader, ctxStateValid, chainparams, &genesisIndex, validHeader.nTime),
+                        ctxStateValid.GetRejectReason());
+
+    if (insertedGenesis) {
+        mapBlockIndex.erase(genesisHash);
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()

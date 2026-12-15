@@ -5224,8 +5224,8 @@ bool ContextualCheckTransferAsset(CAssetsCache* assetCache, const CAssetTransfer
         return false;
     }
 
-    if (transfer.nAmount <= 0) {
-        strError = "Invalid parameter: asset amount can't be equal to or less than zero.";
+    if (transfer.nAmount <= 0 || transfer.nAmount > MAX_MONEY) {
+        strError = "Invalid parameter: asset amount must be greater than 0 and not exceed MAX_MONEY.";
         return false;
     }
 

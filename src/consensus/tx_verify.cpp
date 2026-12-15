@@ -603,6 +603,15 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, CValidationState& state, c
     return true;
 }
 
+static inline bool SafeAddAssetAmount(CAmount& running, CAmount delta, CAmount maxCap)
+{
+    if (delta <= 0 || delta > maxCap || running > maxCap - delta) {
+        return false;
+    }
+    running += delta;
+    return true;
+}
+
 //! Check to make sure that the inputs and outputs CAmount match exactly.
 bool Consensus::CheckTxAssets(const CTransaction& tx, CValidationState& state, const CCoinsViewCache& inputs, CAssetsCache* assetCache, bool fCheckMempool, std::vector<std::pair<std::string, uint256> >& vPairReissueAssets, const bool fRunningUnitTests, std::set<CMessage>* setMessages, int64_t nBlocktime,   std::vector<std::pair<std::string, CNullAssetTxData>>* myNullAssetData)
 {
@@ -628,10 +637,8 @@ bool Consensus::CheckTxAssets(const CTransaction& tx, CValidationState& state, c
                 return state.DoS(100, false, REJECT_INVALID, "bad-txns-failed-to-get-asset-from-script", false, "", tx.GetHash());
 
             // Add to the total value of assets in the inputs
-            if (totalInputs.count(data.assetName))
-                totalInputs.at(data.assetName) += data.nAmount;
-            else
-                totalInputs.insert(make_pair(data.assetName, data.nAmount));
+            if (!SafeAddAssetAmount(totalInputs[data.assetName], data.nAmount, MAX_MONEY))
+                return state.DoS(100, false, REJECT_INVALID, "bad-txns-asset-amount-overflow", false, "asset transfer amount out of range or overflow", tx.GetHash());
 
             if (AreMessagesDeployed()) {
                 mapAddresses.insert(make_pair(data.assetName,EncodeDestination(data.destination)));
@@ -693,10 +700,8 @@ bool Consensus::CheckTxAssets(const CTransaction& tx, CValidationState& state, c
                 return state.DoS(100, false, REJECT_INVALID, strError, false, "", tx.GetHash());
 
             // Add to the total value of assets in the outputs
-            if (totalOutputs.count(transfer.strName))
-                totalOutputs.at(transfer.strName) += transfer.nAmount;
-            else
-                totalOutputs.insert(make_pair(transfer.strName, transfer.nAmount));
+            if (!SafeAddAssetAmount(totalOutputs[transfer.strName], transfer.nAmount, MAX_MONEY))
+                return state.DoS(100, false, REJECT_INVALID, "bad-txns-asset-amount-overflow", false, "asset transfer amount out of range or overflow", tx.GetHash());
 
             if (!fRunningUnitTests) {
                 if (IsAssetNameAnOwner(transfer.strName)) {

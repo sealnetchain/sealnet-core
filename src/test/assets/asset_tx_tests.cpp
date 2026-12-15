@@ -607,4 +607,72 @@ BOOST_FIXTURE_TEST_SUITE(asset_tx_tests, BasicTestingSetup)
     }
 #endif
 
+    BOOST_AUTO_TEST_CASE(asset_tx_overflow_and_sealgold_cap_test)
+    {
+        BOOST_TEST_MESSAGE("Running Asset TX Overflow & SEALGOLD Cap Test");
+
+        SelectParams(CBaseChainParams::MAIN);
+
+        // 1. Full SEALGOLD supply (21,000,000 * COIN == MAX_MONEY) transfer must succeed
+        CAssetTransfer sealgoldTransfer("SEALGOLD", MAX_MONEY);
+        CScript scriptSealgold = GetScriptForDestination(DecodeDestination(GetParams().GlobalBurnAddress()));
+        sealgoldTransfer.ConstructTransaction(scriptSealgold);
+
+        CCoinsView view;
+        CCoinsViewCache coins(&view);
+        CTxOut txOutIn;
+        txOutIn.nValue = 0;
+        txOutIn.scriptPubKey = scriptSealgold;
+
+        COutPoint outpoint1(uint256S("BF50CB9A63BE0019171456252989A459A7D0A5F494735278290079D22AB704A2"), 0);
+        coins.AddCoin(outpoint1, Coin(txOutIn, 10, 0), true);
+
+        CMutableTransaction validTx;
+        validTx.vin.emplace_back(CTxIn(outpoint1));
+        validTx.vout.emplace_back(txOutIn);
+        CValidationState validState;
+        std::vector<std::pair<std::string, uint256>> vReissueAssets;
+        BOOST_CHECK_MESSAGE(Consensus::CheckTxAssets(CTransaction(validTx), validState, coins, nullptr, false, vReissueAssets, true),
+                            validState.GetRejectReason());
+
+        // 2. Single output exceeding MAX_MONEY must be rejected
+        CAssetTransfer overCapTransfer("SEALGOLD", MAX_MONEY + 1);
+        CScript scriptOverCap = GetScriptForDestination(DecodeDestination(GetParams().GlobalBurnAddress()));
+        overCapTransfer.ConstructTransaction(scriptOverCap);
+        CTxOut txOutOverCap;
+        txOutOverCap.nValue = 0;
+        txOutOverCap.scriptPubKey = scriptOverCap;
+
+        CMutableTransaction overCapTx;
+        overCapTx.vin.emplace_back(CTxIn(outpoint1));
+        overCapTx.vout.emplace_back(txOutOverCap);
+        CValidationState overCapState;
+        BOOST_CHECK(!Consensus::CheckTxAssets(CTransaction(overCapTx), overCapState, coins, nullptr, false, vReissueAssets, true));
+
+        // 3. Multi-output accumulation exceeding MAX_MONEY (2 * MAX_MONEY) must be rejected with bad-txns-asset-amount-overflow
+        CMutableTransaction multiOutOverflowTx;
+        multiOutOverflowTx.vin.emplace_back(CTxIn(outpoint1));
+        multiOutOverflowTx.vout.emplace_back(txOutIn);
+        multiOutOverflowTx.vout.emplace_back(txOutIn);
+        CValidationState multiOutState;
+        BOOST_CHECK(!Consensus::CheckTxAssets(CTransaction(multiOutOverflowTx), multiOutState, coins, nullptr, false, vReissueAssets, true));
+        BOOST_CHECK_EQUAL(multiOutState.GetRejectReason(), "bad-txns-asset-amount-overflow");
+
+        // 4. Multi-output signed int64_t wrap-around attempt must be rejected before UB/wrap
+        const CAmount wrapChunk = (std::numeric_limits<CAmount>::max() / 2) + 100;
+        CAssetTransfer wrapTransfer("SEALGOLD", wrapChunk);
+        CScript scriptWrap = GetScriptForDestination(DecodeDestination(GetParams().GlobalBurnAddress()));
+        wrapTransfer.ConstructTransaction(scriptWrap);
+        CTxOut txOutWrap;
+        txOutWrap.nValue = 0;
+        txOutWrap.scriptPubKey = scriptWrap;
+
+        CMutableTransaction wrapTx;
+        wrapTx.vin.emplace_back(CTxIn(outpoint1));
+        wrapTx.vout.emplace_back(txOutWrap);
+        wrapTx.vout.emplace_back(txOutWrap);
+        CValidationState wrapState;
+        BOOST_CHECK(!Consensus::CheckTxAssets(CTransaction(wrapTx), wrapState, coins, nullptr, false, vReissueAssets, true));
+    }
+
 BOOST_AUTO_TEST_SUITE_END()
